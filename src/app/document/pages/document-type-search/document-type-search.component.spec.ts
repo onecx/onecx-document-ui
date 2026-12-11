@@ -2,15 +2,12 @@ import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { FormBuilder } from '@angular/forms'
-import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { ActivatedRoute } from '@angular/router'
 import { Store } from '@ngrx/store'
 import { MockStore, provideMockStore } from '@ngrx/store/testing'
 import { TranslateService } from '@ngx-translate/core'
 import { DialogService } from 'primeng/dynamicdialog'
-import { provideTranslateTestingService } from '@onecx/angular-testing'
 
-import { provideAppStateServiceMock, provideUserServiceMock } from '@onecx/angular-integration-interface/mocks'
 import {
   BreadcrumbService,
   InteractiveDataViewComponentState,
@@ -18,8 +15,10 @@ import {
   RowListGridData,
   SearchHeaderComponentState
 } from '@onecx/angular-accelerator'
-import { HAS_PERMISSION_CHECKER } from '@onecx/angular-utils'
 import { UserService } from '@onecx/angular-integration-interface'
+import { provideAppStateServiceMock, provideUserServiceMock } from '@onecx/angular-integration-interface/mocks'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
+import { HAS_PERMISSION_CHECKER } from '@onecx/angular-utils'
 
 import { DocumentTypeSearchActions } from './document-type-search.actions'
 import { documentTypeSearchColumns } from './document-type-search.columns'
@@ -63,12 +62,11 @@ describe('DocumentTypeSearchComponent', () => {
         provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideNoopAnimations(),
         provideMockStore({
           initialState: { document: { documentTypes: initialState } }
         }),
         providePortalDialogService(),
-        ...provideTranslateTestingService({
+        provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
         }),

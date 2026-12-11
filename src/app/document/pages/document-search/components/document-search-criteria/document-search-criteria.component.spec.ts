@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { FormBuilder } from '@angular/forms'
-import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { DocumentSearchCriteriaComponent } from './document-search-criteria.component'
@@ -14,8 +13,7 @@ describe('DocumentSearchCriteriaComponent', () => {
     await TestBed.configureTestingModule({
       imports: [DocumentSearchCriteriaComponent],
       providers: [
-        provideNoopAnimations(),
-        ...provideTranslateTestingService({
+        provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
         })
