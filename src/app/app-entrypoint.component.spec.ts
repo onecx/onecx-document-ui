@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing'
 import { provideRouter } from '@angular/router'
-import {} from '@ngx-translate/core'
 import { FallbackLangChangeEvent, LangChangeEvent, TranslateService, TranslationChangeEvent } from '@ngx-translate/core'
 import { of, Subject } from 'rxjs'
 import { PrimeNG } from 'primeng/config'
