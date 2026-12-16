@@ -1,13 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { ActivatedRoute } from '@angular/router'
 import { Store } from '@ngrx/store'
 import { MockStore, provideMockStore } from '@ngrx/store/testing'
 import { TranslateService } from '@ngx-translate/core'
-import { provideAppStateServiceMock } from '@onecx/angular-integration-interface/mocks'
+
 import { BreadcrumbService } from '@onecx/angular-accelerator'
+import { provideAppStateServiceMock } from '@onecx/angular-integration-interface/mocks'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { DocumentCreateActions } from './document-create.actions'
@@ -45,9 +45,8 @@ describe('DocumentCreateComponent', () => {
         provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideNoopAnimations(),
         provideMockStore({ initialState: { document: { create: initialState } } }),
-        ...provideTranslateTestingService({
+        provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
         }),

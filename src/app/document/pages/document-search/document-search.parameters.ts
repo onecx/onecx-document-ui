@@ -1,4 +1,4 @@
-import { z, ZodTypeAny } from 'zod'
+import { z } from 'zod'
 
 import { DocumentSearchCriteria } from 'src/app/shared/generated'
 
@@ -18,7 +18,7 @@ export const documentSearchCriteriasSchema = z.object({
   objectReferenceType: z.string().optional(),
   pageNumber: z.number().optional(),
   pageSize: z.number().optional()
-} satisfies Partial<Record<keyof DocumentSearchCriteria, ZodTypeAny>>)
+} satisfies Partial<Record<keyof DocumentSearchCriteria, z.ZodType>>)
 
 export type DocumentSearchCriteriaSchema = z.infer<typeof documentSearchCriteriasSchema>
 

@@ -1,15 +1,15 @@
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { ComponentFixture, TestBed } from '@angular/core/testing'
-import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { ActivatedRoute } from '@angular/router'
 import { Store } from '@ngrx/store'
 import { MockStore, provideMockStore } from '@ngrx/store/testing'
-import { provideAppStateServiceMock, provideUserServiceMock } from '@onecx/angular-integration-interface/mocks'
-import { UserService } from '@onecx/angular-integration-interface'
-import { HAS_PERMISSION_CHECKER } from '@onecx/angular-utils'
+
 import { BreadcrumbService } from '@onecx/angular-accelerator'
+import { UserService } from '@onecx/angular-integration-interface'
+import { provideAppStateServiceMock, provideUserServiceMock } from '@onecx/angular-integration-interface/mocks'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
+import { HAS_PERMISSION_CHECKER } from '@onecx/angular-utils'
 
 import { DocumentDetailsActions } from './document-details.actions'
 import { DocumentDetailsComponent } from './document-details.component'
@@ -40,11 +40,10 @@ describe('DocumentDetailsComponent', () => {
         provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideNoopAnimations(),
         provideMockStore({
           initialState: { document: { details: initialState } }
         }),
-        ...provideTranslateTestingService({
+        provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
         }),

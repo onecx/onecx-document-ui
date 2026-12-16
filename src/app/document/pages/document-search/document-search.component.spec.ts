@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
-import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { ActivatedRoute, Router } from '@angular/router'
 import { ofType } from '@ngrx/effects'
 import { Store } from '@ngrx/store'
@@ -9,16 +8,16 @@ import { MockStore, provideMockStore } from '@ngrx/store/testing'
 import { TranslateService } from '@ngx-translate/core'
 import { firstValueFrom } from 'rxjs'
 
-import { provideTranslateTestingService } from '@onecx/angular-testing'
-import { provideAppStateServiceMock, provideUserServiceMock } from '@onecx/angular-integration-interface/mocks'
 import {
   ColumnType,
   InteractiveDataViewComponentState,
   providePortalDialogService,
   RowListGridData
 } from '@onecx/angular-accelerator'
-import { AlwaysGrantPermissionChecker, HAS_PERMISSION_CHECKER, providePermissionService } from '@onecx/angular-utils'
 import { UserService } from '@onecx/angular-integration-interface'
+import { provideAppStateServiceMock, provideUserServiceMock } from '@onecx/angular-integration-interface/mocks'
+import { provideTranslateTestingService } from '@onecx/angular-testing'
+import { AlwaysGrantPermissionChecker, HAS_PERMISSION_CHECKER, providePermissionService } from '@onecx/angular-utils'
 
 import { DocumentSearchActions } from './document-search.actions'
 import { documentSearchColumns } from './document-search.columns'
@@ -104,13 +103,12 @@ describe('DocumentSearchComponent', () => {
         provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideNoopAnimations(),
         provideMockStore({
           initialState: { document: { search: initialState } }
         }),
         providePermissionService(),
         providePortalDialogService(),
-        ...provideTranslateTestingService({
+        provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
         }),
